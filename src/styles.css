@@ -1,0 +1,192 @@
+:root {
+  --sheet: #e8eded;
+  --paper: #ffffff;
+  --ink: #14323a;
+  --ink-soft: #4d656b;
+  --line: #ccd7d8;
+  --pipe: #b2511f;
+  --pipe-light: #d2692f;
+  --action: #0b5f6e;
+  --action-dark: #084854;
+  --attention: #ffe9a8;
+
+  font-family: 'Golos Text Variable', system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--ink);
+  background: var(--sheet);
+  font-variant-numeric: tabular-nums;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; min-width: 320px; }
+h1, h2, p, dl, dd, ol { margin: 0; padding: 0; }
+ol { list-style: none; }
+h2 { font-size: 1.25rem; line-height: 1.3; font-weight: 600; text-wrap: balance; }
+:focus-visible { outline: 3px solid var(--pipe-light); outline-offset: 2px; }
+h2:focus { outline: none; }
+
+.visually-hidden {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip-path: inset(50%); white-space: nowrap;
+}
+.fine { font-size: 0.875rem; color: var(--ink-soft); }
+
+/* Панель демонстрации: намеренно выглядит чужой по отношению к кабинету */
+.demo { background: var(--ink); color: #fff; }
+.demo-inner {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px;
+  max-width: 1200px; margin: 0 auto; padding: 10px 24px; font-size: 0.9375rem;
+}
+.demo select, .demo button {
+  font: inherit; color: #fff; background: transparent; border: 1px solid #6f8b91;
+  border-radius: 4px; min-height: 40px; padding: 0 12px; cursor: pointer;
+}
+.demo select { background: #1f434c; }
+.demo option { color: var(--ink); background: #fff; }
+.demo button:hover:not(:disabled) { background: #1f434c; }
+.demo button:disabled { opacity: 0.45; cursor: default; }
+
+.top, main { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+.top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 24px; padding-top: 20px; }
+.top-name { font-weight: 600; }
+.top-payer { color: var(--ink-soft); }
+main { padding-bottom: 64px; }
+h1 { margin: 28px 0 20px; font-size: clamp(2rem, 1.4rem + 2.4vw, 3rem); line-height: 1.1; font-weight: 700; letter-spacing: -0.02em; }
+
+/* Статус и счёт */
+.lead { display: grid; grid-template-columns: minmax(0, 1fr) 320px; background: var(--paper); border-top: 6px solid var(--ink); }
+.status { padding: 32px; }
+.status h2 { font-size: clamp(1.5rem, 1.25rem + 1vw, 2rem); line-height: 1.2; font-weight: 700; letter-spacing: -0.01em; }
+.status-now { margin-top: 12px; max-width: 62ch; font-size: 1.0625rem; }
+.status-link { display: inline-block; margin-top: 8px; color: var(--action); text-underline-offset: 3px; }
+.status-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+.status-actions .needs-buyer { margin-right: calc(100% - 180px); }
+.status-facts { display: flex; flex-wrap: wrap; gap: 16px 48px; margin-top: 24px; }
+.status-facts dt { font-size: 0.875rem; color: var(--ink-soft); }
+.status-facts dd { max-width: 46ch; }
+.needs-buyer { font-weight: 600; }
+.needs-buyer, .payment-due { width: fit-content; padding: 2px 10px; background: var(--attention); border-radius: 4px; }
+
+.button {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 20px;
+  font: inherit; font-weight: 600; text-decoration: none; cursor: pointer;
+  color: var(--action); background: var(--paper); border: 2px solid var(--action); border-radius: 4px;
+}
+.button:hover { color: var(--action-dark); border-color: var(--action-dark); background: #eef5f6; }
+.button-primary { color: #fff; background: var(--action); }
+.button-primary:hover { color: #fff; background: var(--action-dark); }
+
+.invoice { display: flex; flex-direction: column; padding: 32px; border-left: 1px solid var(--line); }
+.invoice-sum { margin-top: 12px; font-size: 2rem; line-height: 1.15; font-weight: 700; letter-spacing: -0.01em; }
+.invoice-scope { color: var(--ink-soft); }
+.payment { margin-top: 20px; font-weight: 600; }
+.payment::before {
+  content: ''; display: inline-block; width: 12px; height: 12px; margin-right: 8px;
+  border: 2px solid currentColor; border-radius: 50%;
+}
+.payment-paid::before { background: currentColor; }
+.invoice-hint { margin-top: 4px; }
+.invoice .button { margin-top: 20px; }
+.invoice .fine { margin-top: 12px; }
+
+/* Шкала этапов: секции трубы с раструбами */
+.pipeline { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); margin-top: 36px; }
+.stage { display: flex; flex-direction: column; color: var(--ink-soft); }
+.pipe { position: relative; height: 30px; margin-bottom: 10px; }
+.pipe::before, .pipe::after { content: ''; position: absolute; background: var(--paper); border: 2px solid #a9b9bb; }
+.pipe::before { inset: 6px 10px 6px 0; border-inline: 0; }
+.pipe::after { right: 0; top: 0; bottom: 0; width: 12px; border-radius: 2px; }
+.stage:first-child .pipe::before { border-left: 2px solid #a9b9bb; }
+.pipe-fill {
+  position: absolute; z-index: 1; inset: 6px 10px 6px 0;
+  background: linear-gradient(var(--pipe-light), var(--pipe) 70%);
+  transform: scaleX(var(--fill)); transform-origin: left; transition: transform 0.5s ease-out;
+}
+.stage-done .pipe::after { background: var(--pipe); border-color: var(--pipe); }
+.stage-name { padding-right: 12px; font-weight: 500; line-height: 1.3; }
+.stage-note { padding-right: 12px; font-size: 0.875rem; }
+.stage-done { color: var(--ink); }
+.stage-current { color: var(--ink); }
+.stage-current .stage-name { font-weight: 700; }
+.stage-current .stage-note { font-weight: 600; color: var(--pipe); }
+
+/* Товары */
+.items { margin-top: 48px; }
+.items h2, .payer h2 { font-size: 1.5rem; font-weight: 700; }
+.items-lead { margin-top: 4px; max-width: 70ch; color: var(--ink-soft); }
+table { width: 100%; margin-top: 16px; border-collapse: collapse; background: var(--paper); }
+th, td { padding: 14px 12px; text-align: left; vertical-align: top; }
+th { font-size: 0.875rem; font-weight: 500; color: var(--ink-soft); border-bottom: 2px solid var(--ink); }
+td { border-bottom: 1px solid var(--line); }
+th:first-child, td:first-child { padding-left: 24px; }
+th:last-child, td:last-child { padding-right: 24px; }
+.num { text-align: right; white-space: nowrap; }
+.cell-id { color: var(--ink-soft); }
+.cell-asked { width: 24%; }
+.cell-offer { width: 30%; font-weight: 500; overflow-wrap: anywhere; }
+.sku { display: block; font-size: 0.875rem; font-weight: 400; color: var(--ink-soft); }
+.cell-total { font-weight: 600; }
+.cell-eta { min-width: 130px; font-size: 0.9375rem; }
+.no-offer { display: inline-block; padding: 1px 10px; border: 2px dashed #8fa3a6; border-radius: 4px; }
+.cell-no-price { color: var(--ink-soft); }
+.row-searching, .row-not_found { background: #f6f9f9; }
+.row-not_found .no-offer { border-color: transparent; background: var(--attention); }
+tr { scroll-margin-top: 16px; }
+.row.row:target { background: #e3f0f2; }
+.row:target .cell-id { font-weight: 700; color: var(--action); }
+.row-removed .cell-asked, .row-removed .num { color: var(--ink-soft); text-decoration: line-through; }
+
+.total { display: grid; grid-template-columns: 1fr auto; gap: 4px 24px; align-items: baseline; padding: 24px; background: var(--paper); }
+.total-label { font-size: 1.125rem; font-weight: 600; }
+.total-sum { font-size: 1.75rem; font-weight: 700; white-space: nowrap; }
+.total-note { grid-column: 1 / -1; max-width: 70ch; }
+
+.payer { margin-top: 48px; }
+.payer dl { display: flex; flex-wrap: wrap; gap: 16px 40px; margin: 12px 0; }
+.payer dt { font-size: 0.875rem; color: var(--ink-soft); }
+.payer dd { overflow-wrap: anywhere; }
+
+.notice { display: grid; justify-items: start; gap: 16px; max-width: 480px; margin: 20vh auto 0; padding: 0 24px; font-size: 1.125rem; }
+
+@media (max-width: 960px) {
+  .lead { grid-template-columns: minmax(0, 1fr); }
+  .invoice { border-left: 0; border-top: 1px solid var(--line); align-items: flex-start; }
+
+  /* Таблица превращается в список: на узком экране строка читается сверху вниз */
+  table, tbody, tr, td { display: block; }
+  thead { display: none; }
+  table { background: none; }
+  .row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px 16px; position: relative; margin-bottom: 8px; padding: 16px 16px 16px 52px; background: var(--paper); }
+  .row td { width: auto; padding: 0; border: 0; background: none; text-align: left; }
+  .row td[data-label]::before { content: attr(data-label); display: block; font-size: 0.8125rem; font-weight: 400; color: var(--ink-soft); }
+  .row .cell-id { position: absolute; left: 16px; top: 16px; font-weight: 700; color: var(--ink); }
+  .row .cell-asked, .row .cell-offer, .row .cell-eta { grid-column: 1 / -1; }
+  .row .cell-no-price { grid-column: 2 / -1; }
+  .total { padding: 20px 16px; }
+}
+
+@media (max-width: 640px) {
+  .top, main, .demo-inner { padding-inline: 16px; }
+  .demo label { flex-basis: 100%; }
+  .demo select { flex: 1 1 100%; min-width: 0; }
+  .demo button { flex: 1; }
+  h1 { margin: 20px 0 16px; }
+  .status, .invoice { padding: 20px 16px; }
+  .status-actions .button, .invoice .button { width: 100%; }
+  .status-actions .needs-buyer { margin-right: 0; }
+  .total { grid-template-columns: 1fr; }
+
+  /* Труба идёт вертикально, подписи справа */
+  .pipeline { grid-template-columns: 1fr; margin-top: 28px; }
+  .stage { display: grid; grid-template-columns: 30px 1fr; column-gap: 14px; grid-template-rows: auto 1fr; min-height: 64px; }
+  .stage-name { margin-top: -3px; }
+  .pipe { grid-row: 1 / 3; height: auto; min-height: 64px; margin: 0; }
+  .pipe::before, .stage:first-child .pipe::before { inset: 0 6px 10px; border: 2px solid #a9b9bb; border-block: 0; }
+  .stage:first-child .pipe::before { border-top: 2px solid #a9b9bb; }
+  .pipe::after { left: 0; right: 0; top: auto; width: auto; height: 12px; }
+  .pipe-fill { inset: 0 6px 10px; background: linear-gradient(90deg, var(--pipe-light), var(--pipe) 70%); transform: scaleY(var(--fill)); transform-origin: top; }
+}
+
+@media (prefers-reduced-motion: reduce) { .pipe-fill { transition: none; } }
+@media print { .demo, .button { display: none; } }
